@@ -1,0 +1,12 @@
+__pycache__/
+.venv/
+.lake/
+*.olean
+*.ilean
+*.aux
+*.log
+*.out
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+/search18

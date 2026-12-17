@@ -1,0 +1,9 @@
+name = "colouring18"
+defaultTargets = ["Colouring18"]
+
+[[lean_lib]]
+name = "Colouring18"
+leanOptions = { warningAsError = true }
+
+[[lean_lib]]
+name = "Challenge"

@@ -1,0 +1,93 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: A Rectangle-Free Five-Colouring of the 18 × 31 Grid
+  description: >-
+    The maximum number of columns in a rectangle-free five-colouring
+    of a grid with 18 rows is 31. Lean checks a specific 18 × 31 grid
+    and proves the upper bound for any width by counting pairs of rows
+    that agree in a column.
+  authors: [Jason Davies]
+  responsible_maintainers: [Jason Davies]
+  license: Apache-2.0
+
+classification:
+  arxiv: [math.CO]
+  msc2020: [05C55, 05C15]
+
+sources:
+  - title: A Rectangle-Free Five-Colouring of the 18 × 31 Grid
+    authors: [Jason Davies]
+    type: paper
+    location: Figure 1 and the theorem on page 1 of colouring18.pdf
+    relationship: formalizes
+    license: Apache-2.0
+    note: >-
+      The manuscript, the grid and the Lean proofs are included together.
+      Figure 1 gives the witness and page 2 verifies it by symmetry.
+  - title: Rectangle Free Coloring of Grids
+    authors: [Stephen Fenner, William Gasarch, Charles Glover, Semmy Purewal]
+    id: https://arxiv.org/abs/1005.3750v2
+    type: paper
+    location: Sections 1 and 2
+    relationship: background
+    note: Introduces the grid colouring problem and the obstruction set.
+
+related_formalizations: []
+
+status:
+  scope: >-
+    The two theorems certify that width 31 is attained and no larger
+    width is possible. The template search, the symmetry reduction and
+    the restriction to smaller widths are outside the formalisation.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+
+automation:
+  methods:
+    - method: agent
+      framework: OpenAI Codex
+      tool_setup: >-
+        Two single-colour templates, exact cover, binary linear algebra,
+        Python verification and Lean 4.35.0 with decide +kernel.
+      prompting_notes: >-
+        Jason Davies requested a standalone repository for the 18 × 31
+        result following the format of the 26 × 26 repository.
+  notes: >-
+    OpenAI Codex assisted with the search, formalisation and manuscript.
+    Lean verifies the grid and proves the width bound using only Lean core.
+
+fidelity:
+  divergences: >-
+    Lean checks all 153 pairs of distinct rows against each colour.
+    The paper uses 45 representatives. For the upper bound Lean counts
+    ordered pairs including the diagonal, while the paper counts
+    unordered pairs of distinct rows.
+
+review:
+  status: self-assessed
+  notes: >-
+    Python tests compare the Lean table, the seed expansion, the paper
+    and the text grid, and check every rectangle. Comparator was run in
+    paranoid mode on both theorems. The two placeholders in Challenge.lean
+    belong to the independent statement file.
+
+alignment:
+  namespace: Colouring18
+  statements:
+    - source: Construction at width 31 in the theorem on page 1
+      lean: Colouring18.exists_five_colouring
+      module: Colouring18
+      status: proved
+      note: >-
+        Fin 18 and Fin 31 index the rows and columns. If four corner
+        colours agree, the row indices or the column indices coincide.
+    - source: Upper bound in the theorem on page 1
+      lean: Colouring18.width_bound
+      module: Colouring18
+      status: proved
+      note: >-
+        For every natural number n, any rectangle-free five-colouring
+        of the 18 × n grid satisfies n ≤ 31.

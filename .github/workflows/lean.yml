@@ -1,0 +1,39 @@
+name: Check Lean proof
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Check the grid against the paper and Lean table
+        run: |
+          python3 verify18.py
+          python3 test18.py
+      - name: Reproduce the grid from the two templates
+        run: make check-search
+      - uses: leanprover/lean-action@38fbc41a8c28c4cbaec22d7f7de508ec2e7c0dd9
+        with:
+          build: true
+          use-github-cache: false
+      - name: Install Palomar's pinned Bubblewrap for Comparator
+        working-directory: ${{ runner.temp }}
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq meson ninja-build libcap-dev pkg-config
+          curl -fsSLO https://raw.githubusercontent.com/PalomarRegistry/PalomarSubmission/e54accd4d2753bddebc7a485cad6f6ca73ec6df5/scripts/install_bwrap.sh
+          echo '0fd9867a3d00901d4e6967e206b563a63db90e8cd16576eaa974a78043921d49  install_bwrap.sh' | sha256sum --check
+          bwrap=$(bash install_bwrap.sh "$RUNNER_TEMP/bwrap-bin")
+          echo "COMPARATOR_BWRAP=$bwrap" >> "$GITHUB_ENV"
+      - name: Compare both statements and replay the proofs
+        run: lake comparator --paranoid

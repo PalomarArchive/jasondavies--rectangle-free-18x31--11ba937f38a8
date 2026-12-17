@@ -1,0 +1,354 @@
+% Standalone manuscript. Run pdfLaTeX twice for the references and bookmarks.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm,top=19mm,bottom=20mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,tgheros}
+\usepackage[table]{xcolor}
+\usepackage{booktabs,microtype}
+\usepackage{hyperref}
+% Keep local rebuilds independent of the build time.
+\pdfinfoomitdate=1
+\pdftrailerid{}
+% Supply Unicode equivalents for the large delimiters in the formula.
+\pdfglyphtounicode{parenleftbig}{0028}
+\pdfglyphtounicode{parenrightbig}{0029}
+\pdfglyphtounicode{parenleftbigg}{0028}
+\pdfglyphtounicode{parenrightbigg}{0029}
+\definecolor{ink}{HTML}{142C41}
+\definecolor{accent}{HTML}{006760}
+\definecolor{muted}{HTML}{476378}
+\definecolor{pale}{HTML}{EDF4F5}
+\definecolor{cell0}{HTML}{215387}
+\definecolor{cell1}{HTML}{FF896C}
+\definecolor{cell2}{HTML}{54C9B2}
+\definecolor{cell3}{HTML}{794A93}
+\definecolor{cell4}{HTML}{FFD158}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent,citecolor=accent,
+  pdftitle={A Rectangle-Free Five-Colouring of the 18 \texttimes{} 31 Grid},
+  pdfauthor={Jason Davies},
+  pdfsubject={A five-colouring of the 18 by 31 grid with no monochromatic rectangle},
+  pdfkeywords={bipartite Ramsey numbers, grid colouring, four-cycle, Klein four-group},
+  pdflang=en-GB}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\pagestyle{empty}
+\newcommand{\heading}[1]{\par\vspace{4pt}{\color{accent}\sffamily\bfseries\large #1}\par}
+\newcommand{\folio}[1]{%
+  {\small\sffamily\color{accent}\textls[85]{#1}\hfill \thepage\,/\,3}\par
+  \vspace{-6pt}\textcolor{accent}{\rule{\linewidth}{.6pt}}\par}
+\newcommand{\titleline}[1]{{\sffamily\bfseries\fontsize{19}{23}\selectfont #1\par}}
+\newcommand{\caplabel}[1]{{\sffamily\bfseries\color{accent}#1.}\enspace}
+\title{A Rectangle-Free Five-Colouring of the 18~\texttimes~31 Grid}
+\author{Jason Davies}
+\date{17 December 2026}
+\makeatletter
+\renewcommand{\maketitle}{%
+  {\sffamily\bfseries\fontsize{18.5}{23}\selectfont\@title\par}
+  {\sffamily\textbf{\@author}\quad
+    \small\href{mailto:jason@jasondavies.com}{jason@jasondavies.com}%
+    \hfill\textcolor{muted}{\@date}\par}\vspace{2pt}}
+\makeatother
+\renewenvironment{abstract}{\par\noindent\textbf{Abstract.}\enspace}{\par}
+% Each tile has a text label. White type is used on the two dark colours.
+\newcommand{\tile}[2]{\begingroup\setlength{\fboxsep}{0pt}%
+  \colorbox{cell#1}{\makebox[#2][c]{%
+    \ifnum#1=0\color{white}\else\ifnum#1=3\color{white}\else\color{ink}\fi\fi
+    \rule[-\dimexpr(#2-\ht\strutbox+\dp\strutbox)/2\relax]{0pt}{#2}%
+    \sffamily #1}}\endgroup}
+\newcommand{\key}[2]{{\sffamily\small\bfseries\tile{#1}{15pt}}\hspace{5pt}#2 cells}
+% The gaps separate orbits of rows and columns. Positions are counted from zero.
+\newlength{\side}\setlength{\side}{12.8pt}
+\newcount\gridx
+\newcount\gridy
+\newcommand{\colgap}{%
+  \ifnum\gridx<12 \ifodd\gridx 2.55pt\else .6pt\fi
+  \else\ifnum\gridx=31 0pt\else
+  \ifnum\numexpr(\gridx-11)/4*4+11\relax=\gridx 2.55pt\else .6pt\fi\fi\fi}
+\newcommand{\rowgap}{%
+  \ifnum\gridy=18 0pt\else
+  \ifnum\numexpr(\gridy-2)/4*4+2\relax=\gridy 2.55pt\else .6pt\fi\fi}
+\newcommand{\axisnum}[1]{\makebox[\side][c]{%
+    \color{muted}\sffamily\scriptsize\number#1}}
+\def\gridcell#1{\ifx#1X\let\next\relax\else
+  \tile{#1}{\side}\advance\gridx by 1\hskip\colgap
+  \let\next\gridcell\fi\next}
+\newcommand{\gridrow}[1]{%
+  \hbox{\axisnum{\gridy}\kern1.5pt\gridx=0\gridcell#1X}%
+  \advance\gridy by 1\vskip\rowgap}
+\newcommand{\fullgrid}{\begingroup\footnotesize
+  \vbox{\offinterlineskip\hbox{\hskip\side\kern1.5pt\gridx=0
+    \loop\axisnum{\gridx}\advance\gridx by 1\hskip\colgap
+    \ifnum\gridx<31\repeat}\kern4pt
+    \gridy=0
+    \gridrow{4000022111130304343343421214242}
+    \gridrow{4111133000012122424424203033434}
+    \gridrow{1434302213414300042224110032311}
+    \gridrow{0422431034240121134330410212300}
+    \gridrow{1344302124330144200412203101123}
+    \gridrow{0242431302412403411043321100023}
+    \gridrow{2413041243102214033002303241401}
+    \gridrow{3401204430231031422112321434001}
+    \gridrow{2143041421321023340230024030114}
+    \gridrow{3041204342003312214231143210140}
+    \gridrow{2124310342040030332041211421234}
+    \gridrow{3032410421314212132413000343042}
+    \gridrow{2214310430203403203120442113412}
+    \gridrow{3302410243121143221304134004230}
+    \gridrow{1310243201443021301401340324322}
+    \gridrow{0203124134024312001142014322433}
+    \gridrow{1130243024102430113134032402243}
+    \gridrow{0023124310431240120201432143324}
+  }\endgroup}
+
+% Agreement table. Each witness row lists a pair, its orbit size,
+% then a column for each of the five colours or a dash.
+\newcommand{\witness}[7]{$#1$ & #2 & #3 & #4 & #5 & #6 & #7\\}
+\newenvironment{panel}{%
+  \begin{minipage}[t]{.322\linewidth}\centering
+  \thinmuskip=4.5mu
+  \sffamily\small\setlength{\tabcolsep}{2.45pt}\renewcommand{\arraystretch}{1.10}%
+  \rowcolors{2}{pale}{white}\begin{tabular}{rcccccc}
+  \toprule
+  $r,s$ & $\ell$ & \tile0{13pt} & \tile1{13pt} & \tile2{13pt} & \tile3{13pt} & \tile4{13pt}\\
+  \midrule
+}{\bottomrule\end{tabular}\end{minipage}}
+% Paired entries of the moving part of the rectangle-free construction.
+\def\duo#1{\ifx#1X\let\next\relax\else
+  \tile{#1}{11pt}\let\next\partner\fi\next}
+\def\partner#1{\kern.5pt\tile{#1}{11pt}\kern4pt\duo}
+\newcommand{\pairrow}[2]{\hbox{\makebox[34pt][r]{\color{muted}$#1$}\kern6pt%
+  \duo#2X}\kern1.8pt}
+\newcommand{\paircol}[1]{\makebox[22.5pt]{\color{muted}#1}\kern4pt}
+
+\begin{document}
+\color{ink}
+\pdfbookmark[1]{The colouring}{grid}
+\folio{BIPARTITE RAMSEY NUMBERS}
+\maketitle
+\begin{abstract}
+We construct a five-colouring of the $18\times31$ grid with no monochromatic
+rectangle and prove that 31 is the maximum width for 18 rows. Two commuting
+involutions reduce the construction to 142 digits and the verification
+to 45 of the 153 pairs of rows.
+\end{abstract}
+
+\vfill
+\noindent\makebox[\linewidth][c]{\fullgrid\hspace*{14.3pt}}\par
+\vspace{5pt}
+{\sffamily\small\hspace*{16pt}\key{0}{112}\hfill\key{1}{112}\hfill%
+\key{2}{112}\hfill\key{3}{112}\hfill\key{4}{110}\hspace*{16pt}\par}
+\vspace{3pt}
+{\small\caplabel{Figure 1}The $18\times31$ colouring. Rows and columns are
+numbered from zero. Wider gaps separate the row and column orbits under
+the symmetries described on page~2.\par}
+
+\vfill
+\heading{The exact width for 18 rows}
+In the grid formulation of Fenner et al.~\cite{fggp}, a \emph{rectangle}
+consists of the four cells where two distinct rows meet two distinct
+columns. If each cell is an edge joining its row to its column, rectangles
+correspond to four-cycles in a complete bipartite graph.
+
+\textbf{Theorem.} The $18\times n$ grid admits a rectangle-free five-colouring
+if and only if $n\le31$.
+
+\emph{Upper bound.} Two rows \emph{agree} in colour $k$ at a column if both
+entries are $k$. Two agreements in the same colour between the same rows
+form a monochromatic rectangle. A rectangle-free grid therefore has at
+most $5\binom{18}{2}=765$ agreements.
+
+A colour that occurs $d$ times in a column contributes $\binom d2$ agreements.
+For integer $d$, the inequality $(d-3)(d-4)\ge0$ gives $\binom d2\ge3d-6$.
+Summing over the five colours gives at least $3\cdot18-5\cdot6=24$
+agreements per column. Hence
+\[
+    24n\ \le\ 5\binom{18}{2}=765\ <\ 24\cdot32 .
+\]
+\emph{Construction.} Figure~1 attains the bound (page~2). Deleting columns
+gives every smaller width.
+
+\newpage
+\pdfbookmark[1]{Construction and proof}{proof}
+\folio{THE COLOURING}
+\titleline{Construction and verification}
+\setlength{\parskip}{4pt}
+In each group of four rows or columns in Figure~1, label the positions
+$00,01,10,11$ in order. The involution $H$ flips the first bit and $A$
+the second. On rows 0 and 1, $H$ fixes both and $A$ swaps them.
+On columns 0 to 10, $H$ acts by $(1\;2)(7\;8)(9\;10)$ and $A$ by
+$(3\;4)(5\;6)(7\;8)(9\;10)$. Only $A$ changes colours, by $(0\;1)(2\;3)$.
+
+Table~1 gives rows 2, 6, 10 and 14 in full. In row~0, which $H$ fixes,
+we need only the first column of each $H$-orbit. Apply $H$, $A$ and $HA$
+to the seed cells to fill the grid.
+\begin{center}\small
+\renewcommand{\arraystretch}{1.06}\setlength{\tabcolsep}{6.8pt}%
+\rowcolors{2}{pale}{white}
+\begin{tabular}{rccccccccccc}
+\toprule
+Row & 0 & 1 & 3 & 5 & 7 & 9 & 11 & 15 & 19 & 23 & 27\\
+\midrule
+0 & 4 & 0 & 00 & 22 & 1 & 1 & 30 & 43 & 34 & 21 & 42\\
+2 & 1 & 43 & 43 & 02 & 21 & 34 & 1430 & 0042 & 2241 & 1003 & 2311\\
+6 & 2 & 41 & 30 & 41 & 24 & 31 & 0221 & 4033 & 0023 & 0324 & 1401\\
+10 & 2 & 12 & 43 & 10 & 34 & 20 & 4003 & 0332 & 0412 & 1142 & 1234\\
+14 & 1 & 31 & 02 & 43 & 20 & 14 & 4302 & 1301 & 4013 & 4032 & 4322\\
+\bottomrule
+\end{tabular}
+\end{center}
+{\small\caplabel{Table 1}The $18+4\cdot31=142$ seed digits, grouped by starting column.\par}
+
+\heading{Counting agreements in two ways}
+First count the distinct colours in which each pair of rows agrees.
+Since $H$ and $A$ permute columns and colours, this count is constant
+on each of the 45 orbits of unordered row pairs.
+
+The pair $(0,1)$ is fixed. Within each group of four rows, the six pairs
+form three orbits of size two, according to which bits differ. Pairs from
+different groups form orbits of size four, eight involving rows 0 and 1
+and $4\binom42=24$ between groups of four.
+
+\vspace{3pt}
+\begin{panel}
+\witness{0,1}{1}{--}{--}{--}{--}{0}
+\witness{0,2}{4}{14}{8}{6}{13}{17}
+\witness{0,3}{4}{12}{26}{25}{19}{22}
+\witness{0,6}{4}{4}{10}{25}{18}{15}
+\witness{0,7}{4}{2}{24}{23}{11}{27}
+\witness{0,10}{4}{12}{24}{28}{16}{20}
+\witness{0,11}{4}{1}{9}{30}{21}{29}
+\witness{0,14}{4}{3}{9}{30}{16}{27}
+\witness{0,15}{4}{2}{7}{5}{13}{20}
+\witness{2,3}{2}{24}{23}{27}{28}{1}
+\witness{2,4}{2}{5}{0}{6}{4}{3}
+\witness{2,5}{2}{14}{11}{--}{--}{10}
+\witness{2,6}{4}{16}{30}{7}{9}{1}
+\witness{2,7}{4}{5}{30}{18}{26}{1}
+\witness{2,8}{4}{25}{29}{19}{26}{17}
+\end{panel}\hfill%
+\begin{panel}
+\witness{2,9}{4}{5}{22}{19}{13}{--}
+\witness{2,10}{4}{15}{23}{18}{4}{3}
+\witness{2,11}{4}{24}{11}{18}{2}{12}
+\witness{2,12}{4}{14}{29}{20}{4}{3}
+\witness{2,13}{4}{25}{22}{7}{9}{21}
+\witness{2,14}{4}{24}{0}{7}{28}{10}
+\witness{2,15}{4}{16}{23}{27}{13}{12}
+\witness{2,16}{4}{15}{0}{27}{2}{21}
+\witness{2,17}{4}{15}{8}{19}{28}{10}
+\witness{6,7}{2}{29}{30}{21}{22}{1}
+\witness{6,8}{2}{4}{6}{0}{3}{5}
+\witness{6,9}{2}{11}{14}{25}{24}{8}
+\witness{6,10}{4}{19}{27}{0}{17}{8}
+\witness{6,11}{4}{23}{14}{13}{17}{26}
+\witness{6,12}{4}{11}{2}{0}{18}{28}
+\end{panel}\hfill%
+\begin{panel}
+\witness{6,13}{4}{20}{10}{7}{9}{8}
+\witness{6,14}{4}{20}{2}{7}{22}{5}
+\witness{6,15}{4}{16}{14}{21}{3}{28}
+\witness{6,16}{4}{11}{10}{12}{18}{5}
+\witness{6,17}{4}{20}{--}{13}{3}{26}
+\witness{10,11}{2}{6}{5}{18}{17}{--}
+\witness{10,12}{2}{6}{5}{0}{4}{3}
+\witness{10,13}{2}{6}{5}{28}{29}{8}
+\witness{10,14}{4}{13}{21}{26}{16}{11}
+\witness{10,15}{4}{10}{23}{26}{29}{20}
+\witness{10,16}{4}{15}{1}{28}{14}{25}
+\witness{10,17}{4}{15}{21}{2}{7}{30}
+\witness{14,15}{2}{17}{18}{26}{25}{--}
+\witness{14,16}{2}{3}{0}{4}{6}{5}
+\witness{14,17}{2}{20}{21}{29}{28}{10}
+\end{panel}\par
+\vspace{3pt}
+{\small\caplabel{Table 2}Each row represents an orbit of size $\ell$.
+A number under colour $k$ names a column where rows $r$ and $s$ agree
+in $k$. A dash makes no claim. For example, rows 2 and 5 agree
+at columns 14, 11 and 10 in colours 0, 1 and 4 respectively.\par}
+
+The ten dashes, weighted by orbit size, total $4\cdot1+4\cdot2+2\cdot4=20$.
+Thus Table~2 certifies at least $765-20=745$ distinct combinations of a
+row pair and a colour.
+
+Now count by column, including repetitions. The colour classes have sizes
+$4,4,4,4,2$ in column~0 and $3,3,4,4,4$ in some order in every other column.
+This gives exactly $25+30\cdot24=745$ agreements. All 745 must therefore
+be distinct, so there is no monochromatic rectangle.\hfill$\square$
+
+\newpage
+\pdfbookmark[1]{How the colouring was found}{search}
+\folio{THE SEARCH}
+\titleline{How the colouring was found}
+A \emph{mask} lists the rows occupied by one colour in each column.
+In both templates in \texttt{search18.cpp}, any two lists share at most
+one row. Thus each mask remains rectangle-free under any permutation
+of rows and columns.
+
+We used the 110-cell mask $E$, invariant under both symmetries, for
+colour~4. For colours 0 and 2 we sought two $H$-invariant placements of
+the 112-cell mask $T$. Their images under $A$ give colours 1 and 3.
+Together the five masks must cover each cell exactly once.
+
+\heading{Choose the two colours in each block}
+Under $H$ there are two fixed rows, five fixed columns, eight moving row
+pairs and thirteen moving column pairs. Where moving pairs cross, $H$
+swaps opposite corners of a $2\times2$ block and preserves their colours.
+Each diagonal is therefore monochromatic. The two diagonals must differ
+in colour to avoid a monochromatic rectangle.
+
+\vspace{3pt}\noindent\makebox[\linewidth][c]{\sffamily\footnotesize
+\vbox{\offinterlineskip
+\hbox{\kern40pt\paircol{1}\paircol{7}\paircol{9}\paircol{11}\paircol{12}%
+\paircol{15}\paircol{16}\paircol{19}\paircol{20}\paircol{23}\paircol{24}%
+\paircol{27}\paircol{28}}\kern4pt
+\pairrow{2,4}{43213413400402242110032131}
+\pairrow{3,5}{42034241021314303412012030}
+\pairrow{6,8}{41243102214303020302341041}
+\pairrow{7,9}{40430230131242121324134001}
+\pairrow{10,12}{12342040030332014214121324}
+\pairrow{11,13}{03421312412312431003043402}
+\pairrow{14,16}{31201440321031410343024232}
+\pairrow{15,17}{20134023412001124013422343}}}\par\vspace{2pt}
+{\small\caplabel{Figure 2}Each pair of digits gives one column of a block,
+in the row order shown. Reversing the digits gives the other column.
+For example, rows 2 and 4 read 43 in column 1 and 34 in column 2.\par}
+
+For each copy of $T$ we first assigned the row pairs and fixed columns
+to their counterparts in the grid. We kept only layouts in which the
+five masks covered the fixed columns exactly once.
+
+In either column of a moving pair, count the cells of one mask in each
+fixed row and each moving row pair. These ten counts are independent of
+the order within each pair. Across the five masks they must sum to one
+per fixed row and two per row pair. An exact cover meets these totals
+and uses all thirteen column pairs once per copy of $T$.
+
+\heading{Choose the diagonals}
+Each cover determines the two colours in every block. One bit sets the
+order within each row or column pair in a copy of $T$. Reversing a pair
+switches diagonals in every affected block. Requiring opposite diagonals
+for the two colours gives one linear equation modulo two per block,
+hence $8\cdot13=104$ equations in $2(8+13)=42$ variables.
+
+Across 2,400,256 layouts the search found 1,506 exact covers. Only one
+gave a consistent system. Its rank was 40. The two free bits let us apply
+$H$ independently to either copy without changing its mask. These counts
+apply only to the chosen templates and search conventions.
+
+\vfill
+{\small\textbf{Independent verification.} Lean~4 checks all 765 combinations
+of a row pair and a colour and proves the upper bound. The repository
+\texttt{rectangle-free-18x31} contains the grid, Lean proof, verifier and search.
+OpenAI Codex assisted with the search, formalisation and writing.\par}
+\begingroup\small\raggedright
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{0pt}{4pt}{2pt}%
+  {\sffamily\bfseries\large\color{accent}}}
+\makeatother
+\begin{thebibliography}{1}
+\bibitem{fggp} S.~Fenner, W.~Gasarch, C.~Glover and S.~Purewal.
+\href{https://arxiv.org/abs/1005.3750v2}{\emph{Rectangle Free Coloring of Grids}}.
+\mbox{arXiv:1005.3750v2 (2012), \S\S1--2.}
+\end{thebibliography}
+\endgroup
+\end{document}

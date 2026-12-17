@@ -1,0 +1,6 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Colouring18",
+  "theorem_names": ["Colouring18.exists_five_colouring", "Colouring18.width_bound"],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}
